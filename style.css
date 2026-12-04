@@ -1183,3 +1183,23 @@ select[multiple] option:checked {
   background: var(--grist-theme-custom-css-uikit-error-100, #ffebee);
   color: var(--grist-theme-error, #d32f2f);
 }
+
+// modifs
+#app, .container{
+width: 100%;
+}
+
+.container{
+display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.field{
+flex-basis: 47%;
+margin-bottom: 0;
+}
+
+input{
+margin-bottom: 0;
+}
