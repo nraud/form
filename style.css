@@ -1185,8 +1185,18 @@ select[multiple] option:checked {
 }
 
 // modifs
+
+html{
+width: 100% !important;
+}
+
+body{
+width: 100% !important;
+}
+
 #app{
 width: 100% !important;
+flex-basis:100% !important;
 }
 
 .container{
