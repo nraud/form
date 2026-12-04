@@ -1204,10 +1204,11 @@ display: flex;
   flex-wrap: wrap;
   gap: 1rem;
 width: 100% !important;
+   justify-content: center;
 }
 
 .field{
-flex-basis: 47%;
+flex-basis: 49%;
 margin-bottom: 0;
 }
 
