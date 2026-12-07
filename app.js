@@ -1967,7 +1967,7 @@ const app = createApp({
         // Create new record
         await grist.selectedTable.create({ fields });
 
-        // Reset form so "Retour au formulaire" opens a blank form again
+        // Reset form so a blank form is shown again right away
         formElements.value.forEach(el => {
           if (el.type === 'field') {
             const meta = columnMetadata.value[el.fieldName];
@@ -1980,18 +1980,21 @@ const app = createApp({
           }
         });
 
-        // Replace the form with a focusable success message (no auto-hide)
+        // Also reset the custom dropdowns UI state (open dropdown, search text,
+        // highlighted option) so the blank form really starts from scratch
+        openDropdown.value = null;
+        Object.keys(searchQuery).forEach(k => delete searchQuery[k]);
+        Object.keys(activeIndex).forEach(k => delete activeIndex[k]);
+
+        // Show a focusable success message ABOVE the blank form (no auto-hide).
+        // It is cleared at the start of the next submission.
         formSuccessMessage.value = 'Votre réponse a bien été enregistrée';
         await nextTick();
         successMessageEl.value?.focus();
+        successMessageEl.value?.scrollIntoView({ block: 'start' });
       } catch (error) {
         formErrorMessage.value = 'Erreur : ' + error.message;
       }
-    }
-
-    // Leave the success screen and show the (already reset) form again
-    function showFormAgain() {
-      formSuccessMessage.value = '';
     }
 
     // -------------------------------------------------------------------------
@@ -2112,8 +2115,7 @@ const app = createApp({
       isOptionSelected,
       selectOption,
       removeSelection,
-      submitForm,
-      showFormAgain
+      submitForm
     };
   }
 });
