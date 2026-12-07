@@ -1184,7 +1184,7 @@ select[multiple] option:checked {
   color: var(--grist-theme-error, #d32f2f);
 }
 
-// modifs
+/* modifs */
 
 html{
 width: 100% !important;
@@ -1219,4 +1219,8 @@ margin-bottom: 0;
 .option{
    padding: 5px 12px;
   font-size: 12px;
+}
+
+.form-success {
+  flex-basis: 100%; 
 }
