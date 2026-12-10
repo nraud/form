@@ -1992,6 +1992,10 @@ const app = createApp({
         await nextTick();
         successMessageEl.value?.focus();
         successMessageEl.value?.scrollIntoView({ block: 'start' });
+setTimeout(() => {
+  document.querySelector('.form-success')?.classList.remove('show');
+}, 3000);
+        
       } catch (error) {
         formErrorMessage.value = 'Erreur : ' + error.message;
       }
